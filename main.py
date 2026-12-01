@@ -31,6 +31,11 @@ PITCH = (
     "to you."
 )
 
+# The gate refuses any entry.txt outside 1-140 characters, so fail loudly
+# here rather than shipping a pitch the judge never sees.
+assert 1 <= len(PITCH) <= 140, f"pitch is {len(PITCH)} chars, must be 1-140"
+assert PITCH == PITCH.strip(), "pitch must not start or end with whitespace"
+
 
 def main() -> None:
     import os
